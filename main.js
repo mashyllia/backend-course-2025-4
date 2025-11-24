@@ -3,7 +3,7 @@ const fs = require("fs").promises;
 const { Command } = require("commander");
 const { XMLBuilder } = require("fast-xml-parser");
 
-// ========== COMMANDER ==========
+// COMMANDER 
 const program = new Command();
 
 program
@@ -14,7 +14,7 @@ program
 
 const options = program.opts();
 
-// ========== READ DATA ==========
+//  READ DATA 
 async function readData() {
   try {
     const content = await fs.readFile(options.input, "utf-8");
@@ -25,7 +25,7 @@ async function readData() {
   }
 }
 
-// ========== SERVER ==========
+//  SERVER 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${options.host}:${options.port}`);
 
